@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMJ Smart Campus Navigator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎓 KMJ Smart Campus Navigator</h1>
+
+        <p>Find your destination easily</p>
+<p><strong>Available Locations:</strong> Masjid, HEP, Pusat Sumber, Blok A, Blok B, Dewan Kuliah</p>
+<label><strong>Current Location:</strong></label>
+
+<!-- 当前位置下拉框 -->
+<label for="currentLocation">Current Location:</label>
+<select id="currentLocation">
+    <option value="Blok A">Blok A</option>
+    <option value="Blok B">Blok B</option>
+    <option value="Blok C">Blok C</option>
+    <option value="Blok D">Blok D</option>
+    <option value="Blok E">Blok E</option>
+    <option value="Blok F">Blok F</option>
+    <option value="HEP">HEP</option>
+    <option value="Cafe Admin">Cafe Admin</option>
+    <option value="Tasik & KMJ Logo">Tasik & KMJ Logo</option>
+    <option value="Dewan Sri Ledang">Dewan Sri Ledang</option>
+    <option value="Gelanggang Squash">Gelanggang Squash</option>
+    <option value="Blok Tutor & Lab">Blok Tutor & Lab</option>
+    <option value="Dataran Wawasan">Dataran Wawasan</option>
+    <option value="Dewan Kuliah">Dewan Kuliah</option>
+    <option value="Masjid">Masjid</option>
+    <option value="Blok Perakaunan">Blok Perakaunan</option>
+    <option value="Pusat Sumber">Pusat Sumber</option>
+    <option value="Padang">Padang</option>
+    <option value="The Town Cafe">The Town Cafe</option>
+    <option value="Cafe D Permaisuri">Cafe D Permaisuri</option>
+    <option value="Cafe D Putera">Cafe D Putera</option>
+    </select>
+
+<!-- 目的地下拉框 -->
+<label for="destination">Choose Destination:</label>
+<select id="destination">
+    <option value="Blok A">Blok A</option>
+    <option value="Blok B">Blok B</option>
+    <option value="Blok C">Blok C</option>
+    <option value="Blok D">Blok D</option>
+    <option value="Blok E">Blok E</option>
+    <option value="Blok F">Blok F</option>
+    <option value="HEP">HEP</option>
+    <option value="Cafe Admin">Cafe Admin</option>
+    <option value="Tasik & KMJ Logo">Tasik & KMJ Logo</option>
+    <option value="Dewan Sri Ledang">Dewan Sri Ledang</option>
+    <option value="Gelanggang Squash">Gelanggang Squash</option>
+    <option value="Blok Tutor & Lab">Blok Tutor & Lab</option>
+    <option value="Dataran Wawasan">Dataran Wawasan</option>
+    <option value="Dewan Kuliah">Dewan Kuliah</option>
+    <option value="Masjid">Masjid</option>
+    <option value="Blok Perakaunan">Blok Perakaunan</option>
+    <option value="Pusat Sumber">Pusat Sumber</option>
+    <option value="Padang">Padang</option>
+    <option value="The Town Cafe">The Town Cafe</option>
+    <option value="Cafe D Permaisuri">Cafe D Permaisuri</option>
+    <option value="Cafe D Putera">Cafe D Putera</option>
+</select>
+
+        <button onclick="findRoute()">
+            Search
+        </button>
+<div id="result-text" style="font-size: 1.1em; color: #333; margin: 15px 0; font-weight: bold; text-align: center;"></div>
+
+<h2>Campus Map</h2>
+
+<div id="map-container" style="position: relative; display: none; margin: 20px auto; width: 100%; max-width: 1200px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); border-radius: 12px; overflow: hidden; background-color: white; padding: 10px; box-sizing: border-box;">
+    
+    <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;">
+        
+        <img id="campus-image" src="campus-map.png.png" alt="KMJ Campus Map" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; display: block; background: none !important;">
+        
+        <div id="map-markers" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
+            </div>
+    </div>
+</div>
+      
+
+<img
+    src="campus-map.png.png"
+    alt="KMJ Campus Map"
+    width="400">  
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
