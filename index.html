@@ -7,6 +7,114 @@
     <title>KMJ Smart Campus Navigator</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #1d3557;
+        }
+
+        select,
+        button {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+        }
+
+        button {
+            background-color: #457b9d;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d3557;
+        }
+
+        /* 地图容器 */
+        #map-container {
+            position: relative;
+            width: 500px;
+            margin: 20px auto;
+        }
+
+        /* 地图图片 */
+        #campus-image {
+            width: 100%;
+            display: block;
+        }
+
+        /* marker 容器 */
+        #map-markers {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* 圆点 */
+        .marker {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .current-marker {
+            background-color: #52b788;
+        }
+
+        .waypoint-marker {
+            background-color: #e29578;
+        }
+
+        .destination-marker {
+            background-color: #e63946;
+        }
+
+        .map-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 15px auto;
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+        }
+    </style>
 </head>
 
 <body>
@@ -16,84 +124,121 @@
         <h1>🎓 KMJ Smart Campus Navigator</h1>
 
         <p>Find your destination easily</p>
-<p><strong>Available Locations:</strong> Masjid, HEP, Pusat Sumber, Blok A, Blok B, Dewan Kuliah</p>
-<label><strong>Current Location:</strong></label>
 
-<!-- 当前位置下拉框 -->
-<label for="currentLocation">Current Location:</label>
-<select id="currentLocation">
-    <option value="Blok A">Blok A</option>
-    <option value="Blok B">Blok B</option>
-    <option value="Blok C">Blok C</option>
-    <option value="Blok D">Blok D</option>
-    <option value="Blok E">Blok E</option>
-    <option value="Blok F">Blok F</option>
-    <option value="HEP">HEP</option>
-    <option value="Cafe Admin">Cafe Admin</option>
-    <option value="Tasik & KMJ Logo">Tasik & KMJ Logo</option>
-    <option value="Dewan Sri Ledang">Dewan Sri Ledang</option>
-    <option value="Gelanggang Squash">Gelanggang Squash</option>
-    <option value="Blok Tutor & Lab">Blok Tutor & Lab</option>
-    <option value="Dataran Wawasan">Dataran Wawasan</option>
-    <option value="Dewan Kuliah">Dewan Kuliah</option>
-    <option value="Masjid">Masjid</option>
-    <option value="Blok Perakaunan">Blok Perakaunan</option>
-    <option value="Pusat Sumber">Pusat Sumber</option>
-    <option value="Padang">Padang</option>
-    <option value="The Town Cafe">The Town Cafe</option>
-    <option value="Cafe D Permaisuri">Cafe D Permaisuri</option>
-    <option value="Cafe D Putera">Cafe D Putera</option>
-    </select>
+        <p>
+            <strong>Available Locations:</strong>
+            Masjid, HEP, Pusat Sumber, Blok A, Blok B, Dewan Kuliah
+        </p>
 
-<!-- 目的地下拉框 -->
-<label for="destination">Choose Destination:</label>
-<select id="destination">
-    <option value="Blok A">Blok A</option>
-    <option value="Blok B">Blok B</option>
-    <option value="Blok C">Blok C</option>
-    <option value="Blok D">Blok D</option>
-    <option value="Blok E">Blok E</option>
-    <option value="Blok F">Blok F</option>
-    <option value="HEP">HEP</option>
-    <option value="Cafe Admin">Cafe Admin</option>
-    <option value="Tasik & KMJ Logo">Tasik & KMJ Logo</option>
-    <option value="Dewan Sri Ledang">Dewan Sri Ledang</option>
-    <option value="Gelanggang Squash">Gelanggang Squash</option>
-    <option value="Blok Tutor & Lab">Blok Tutor & Lab</option>
-    <option value="Dataran Wawasan">Dataran Wawasan</option>
-    <option value="Dewan Kuliah">Dewan Kuliah</option>
-    <option value="Masjid">Masjid</option>
-    <option value="Blok Perakaunan">Blok Perakaunan</option>
-    <option value="Pusat Sumber">Pusat Sumber</option>
-    <option value="Padang">Padang</option>
-    <option value="The Town Cafe">The Town Cafe</option>
-    <option value="Cafe D Permaisuri">Cafe D Permaisuri</option>
-    <option value="Cafe D Putera">Cafe D Putera</option>
-</select>
+        <!-- Current Location -->
+        <label for="currentLocation">
+            <strong>Current Location:</strong>
+        </label>
+
+        <br>
+
+        <select id="currentLocation">
+            <option value="Blok A">Blok A</option>
+            <option value="Blok B">Blok B</option>
+            <option value="Blok C">Blok C</option>
+            <option value="Blok D">Blok D</option>
+            <option value="Blok E">Blok E</option>
+            <option value="Blok F">Blok F</option>
+            <option value="HEP">HEP</option>
+            <option value="Cafe Admin">Cafe Admin</option>
+            <option value="Tasik & KMJ Logo">Tasik & KMJ Logo</option>
+            <option value="Dewan Sri Ledang">Dewan Sri Ledang</option>
+            <option value="Gelanggang Squash">Gelanggang Squash</option>
+            <option value="Blok Tutor & Lab">Blok Tutor & Lab</option>
+            <option value="Dataran Wawasan">Dataran Wawasan</option>
+            <option value="Dewan Kuliah">Dewan Kuliah</option>
+            <option value="Masjid">Masjid</option>
+            <option value="Blok Perakaunan">Blok Perakaunan</option>
+            <option value="Pusat Sumber">Pusat Sumber</option>
+            <option value="Padang">Padang</option>
+            <option value="The Town Cafe">The Town Cafe</option>
+            <option value="Cafe D Permaisuri">Cafe D Permaisuri</option>
+            <option value="Cafe D Putera">Cafe D Putera</option>
+        </select>
+
+        <br>
+
+        <!-- Destination -->
+        <label for="destination">
+            <strong>Choose Destination:</strong>
+        </label>
+
+        <br>
+
+        <select id="destination">
+            <option value="Blok A">Blok A</option>
+            <option value="Blok B">Blok B</option>
+            <option value="Blok C">Blok C</option>
+            <option value="Blok D">Blok D</option>
+            <option value="Blok E">Blok E</option>
+            <option value="Blok F">Blok F</option>
+            <option value="HEP">HEP</option>
+            <option value="Cafe Admin">Cafe Admin</option>
+            <option value="Tasik & KMJ Logo">Tasik & KMJ Logo</option>
+            <option value="Dewan Sri Ledang">Dewan Sri Ledang</option>
+            <option value="Gelanggang Squash">Gelanggang Squash</option>
+            <option value="Blok Tutor & Lab">Blok Tutor & Lab</option>
+            <option value="Dataran Wawasan">Dataran Wawasan</option>
+            <option value="Dewan Kuliah">Dewan Kuliah</option>
+            <option value="Masjid">Masjid</option>
+            <option value="Blok Perakaunan">Blok Perakaunan</option>
+            <option value="Pusat Sumber">Pusat Sumber</option>
+            <option value="Padang">Padang</option>
+            <option value="The Town Cafe">The Town Cafe</option>
+            <option value="Cafe D Permaisuri">Cafe D Permaisuri</option>
+            <option value="Cafe D Putera">Cafe D Putera</option>
+        </select>
+
+        <br>
 
         <button onclick="findRoute()">
             Search
         </button>
-<div id="result-text" style="font-size: 1.1em; color: #333; margin: 15px 0; font-weight: bold; text-align: center;"></div>
 
-<h2>Campus Map</h2>
+        <div id="result-text"
+            style="font-size: 1.1em; color: #333; margin: 15px 0; font-weight: bold;">
+        </div>
 
-<div id="map-container" style="position: relative; display: none; margin: 20px auto; width: 100%; max-width: 1200px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); border-radius: 12px; overflow: hidden; background-color: white; padding: 10px; box-sizing: border-box;">
-    
-    <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;">
-        
-        <img id="campus-image" src="campus-map.png.png" alt="KMJ Campus Map" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; display: block; background: none !important;">
-        
-        <div id="map-markers" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
+        <h2>Campus Map</h2>
+
+        <!-- 图例 -->
+        <div class="map-legend">
+
+            <div class="legend-item">
+                <span class="legend-dot"
+                    style="background-color: #52b788;"></span>
+                <span>Current Location</span>
             </div>
-    </div>
-</div>
-      
 
-<img
-    src="campus-map.png.png"
-    alt="KMJ Campus Map"
-    width="400">  
+            <div class="legend-item">
+                <span class="legend-dot"
+                    style="background-color: #e29578;"></span>
+                <span>Waypoints</span>
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-dot"
+                    style="background-color: #e63946;"></span>
+                <span>Destination</span>
+            </div>
+
+        </div>
+
+        <!-- 地图 -->
+        <div id="map-container">
+
+            <img
+                id="campus-image"
+                src="campus-map.png.JPG"
+                alt="KMJ Campus Map">
+
+            <!-- marker 会放这里 -->
+            <div id="map-markers"></div>
 
         </div>
 
